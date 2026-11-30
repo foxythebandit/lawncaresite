@@ -14,6 +14,8 @@ export interface ServicePage {
   video?: { src: string; poster: string; title: string; caption: string }
   // Real job photos (4:5), shown side by side under the intro
   beforeAfter?: { before: string; after: string; caption: string }
+  // Name of a review in lib/reviews.ts to feature near the top, with its photos
+  review?: string
 }
 
 export const SERVICE_PAGES: ServicePage[] = [
@@ -33,6 +35,7 @@ export const SERVICE_PAGES: ServicePage[] = [
   },
   {
     slug: 'leaf-cleanup',
+    review: 'Kelly Emrich',
     name: 'Leaf Cleanup',
     inquiryService: 'Yard cleanup',
     tagline: 'Quiet leaf cleanup and yard cleanup in Austin',
@@ -45,20 +48,27 @@ export const SERVICE_PAGES: ServicePage[] = [
       { q: 'Is electric equipment powerful enough for heavy leaf cover?', a: 'Yes. Commercial battery blowers handle a full fall leaf drop. They are just much quieter, so we can work without disturbing you or your neighbors.' },
     ],
     video: {
-      src: '/videos/leaf-cleanup.mp4',
-      poster: '/videos/leaf-cleanup.jpg',
+      src: '/videos/leaf-cleanup-ad.mp4',
+      poster: '/videos/leaf-cleanup-ad.jpg',
       title: 'A real leaf cleanup, start to finish',
-      caption: 'Blown, vacuumed, mulched and bagged with battery equipment. We measured under 70 dB right next to the blower.',
+      caption: 'A backyard full of leaves, cleared with battery equipment. Zero gas, zero exhaust.',
     },
   },
   {
     slug: 'garden-beds-mulch',
+    review: 'Kelly Emrich',
     name: 'Garden Beds & Mulch',
     inquiryService: 'Landscaping',
     beforeAfter: {
       before: '/images/services/garden-beds-before.jpg',
       after: '/images/services/garden-beds-after.jpg',
       caption: 'A recent job: weeds and dead grass pulled, beds edged, new shrubs planted and fresh mulch laid.',
+    },
+    video: {
+      src: '/videos/garden-beds-cleanup.mp4',
+      poster: '/videos/garden-beds-cleanup.jpg',
+      title: 'A real bed cleanup, start to finish',
+      caption: 'Paxton walks through an overgrown flower bed: pulled out, cleaned up, and brought back to life.',
     },
     tagline: 'Garden bed cleanup and mulch installation in Austin',
     subheadline: 'QuietGreen weeds and clears your garden beds, edges them cleanly, and lays fresh mulch. Tell us about your beds and we\'ll call with a quote.',
