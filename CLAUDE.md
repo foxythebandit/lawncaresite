@@ -60,4 +60,4 @@ Prod project ref `juwvyquorsxulajrchjv`, linked with the Supabase CLI (`npm run 
 - **MapQuoteBuilder uses leaflet** — user added this component with `leaflet` and `leaflet-draw`. These are already in `node_modules`.
 
 ## Deploy
-Vercel project `lawncaresite`, domain `quietgreen.co`, deploys from `main`. Migrate and merge only with `npm run release`: it migrates prod first, then merges. Merging on the GitHub website skips the migration, so run `npm run release` on `main` right after to catch prod up.
+Vercel project `lawncaresite`, domain `quietgreen.co`, deploys from `main`. Merge a PR that changes `supabase/` only with `npm run release`: it migrates prod first, then merges. A PR with no `supabase/` change may be merged directly once CI passes (see AGENTS.md). Merging a `supabase/` change on the GitHub website skips the migration, so run `npm run release` on `main` right after to catch prod up.
