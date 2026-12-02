@@ -93,7 +93,7 @@ export const REVIEWS: Review[] = [
   },
 ]
 
-export const GOOGLE_REVIEWS_URL = 'https://www.google.com/maps?cid=10749444056015936389'
+export { GOOGLE_MAPS_URL as GOOGLE_REVIEWS_URL } from '@/lib/site'
 
 export function reviewBy(name: string): Review | undefined {
   return REVIEWS.find(r => r.name === name)
