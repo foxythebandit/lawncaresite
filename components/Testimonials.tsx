@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { REVIEWS as reviews } from '@/lib/reviews'
+import { REVIEWS as reviews, GOOGLE_REVIEWS_URL } from '@/lib/reviews'
 
 const StarIcon = () => (
   <svg className="star" viewBox="0 0 24 24" fill="currentColor">
@@ -50,7 +50,7 @@ export default function Testimonials() {
         )}
         <a
           className="testi-google-link"
-          href="https://www.google.com/maps?cid=10749444056015936389"
+          href={GOOGLE_REVIEWS_URL}
           target="_blank"
           rel="noopener noreferrer"
         >

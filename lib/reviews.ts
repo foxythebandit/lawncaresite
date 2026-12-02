@@ -7,9 +7,26 @@ export type Review = {
   name: string
   loc: string
   avatarBg: string
+  // Photos the reviewer posted with the review, and the job they show
+  photos?: { src: string; alt: string }[]
+  job?: string
 }
 
 export const REVIEWS: Review[] = [
+  {
+    text: '"Paxton was easy to work with, provided suggestions, performed nice work and left no mess. He was able to squeeze me in between his other appointments on a very short notice and met a challenging deadline."',
+    short: 'Paxton was easy to work with, provided suggestions, performed nice work and left no mess.',
+    initials: 'KE',
+    name: 'Kelly Emrich',
+    loc: 'Google Review',
+    avatarBg: '#2d6a4f',
+    job: 'Garden bed cleanout and mulch',
+    photos: [
+      { src: '/images/reviews/kelly-emrich-beds-1.jpg', alt: 'Kelly\'s garden bed after the cleanout: fresh mulch inside a log border' },
+      { src: '/images/reviews/kelly-emrich-beds-2.jpg', alt: 'Kelly\'s fence-line bed after the cleanout, freshly mulched' },
+      { src: '/images/reviews/kelly-emrich-beds-3.jpg', alt: 'Kelly\'s back corner beds weeded and mulched' },
+    ],
+  },
   {
     text: '"Finally a lawn service that doesn\'t wake up the whole street. Showed up on time, did a great job, and actually cleaned up after himself. The electric equipment is noticeably quieter — my dog didn\'t even bark. Booking again for next month."',
     short: 'Finally a lawn service that doesn\'t wake up the whole street.',
@@ -75,3 +92,9 @@ export const REVIEWS: Review[] = [
     avatarBg: '#1b4332',
   },
 ]
+
+export { GOOGLE_MAPS_URL as GOOGLE_REVIEWS_URL } from '@/lib/site'
+
+export function reviewBy(name: string): Review | undefined {
+  return REVIEWS.find(r => r.name === name)
+}

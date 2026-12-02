@@ -6,6 +6,7 @@ import Footer from '@/components/Footer'
 import GeneralInquiry from '@/components/GeneralInquiry'
 import ServiceIllustration from '@/components/ServiceIllustration'
 import { SERVICE_PAGES, servicePage } from '@/lib/service-pages'
+import { GOOGLE_REVIEWS_URL, reviewBy } from '@/lib/reviews'
 import { BUSINESS_ID, BUSINESS_NAME, SITE_URL, jsonLd } from '@/lib/site'
 
 export async function generateStaticParams() {
@@ -37,6 +38,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
   const { service } = await params
   const data = servicePage(service)
   if (!data) notFound()
+  const review = data.review ? reviewBy(data.review) : undefined
 
   const url = `${SITE_URL}/services/${service}`
   const schema = {
@@ -101,6 +103,35 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         <section style={{ padding: '52px 0 40px' }}>
           <p style={{ fontSize: 17, lineHeight: 1.8, color: 'var(--ink-soft)' }}>{data.intro}</p>
         </section>
+
+        {/* Featured customer review, with the photos they posted */}
+        {review && (
+          <section style={{ paddingBottom: 52 }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, color: 'var(--green-deep)', marginBottom: 20 }}>
+              What a customer said
+            </h2>
+            <figure style={{ margin: 0, background: '#fff', border: '1px solid var(--rule)', borderRadius: 16, padding: 24 }}>
+              <div aria-label="5 out of 5 stars" role="img" style={{ color: 'var(--green-bright)', fontSize: 16, letterSpacing: 2, marginBottom: 12 }}>★★★★★</div>
+              <blockquote style={{ margin: 0, fontSize: 17, lineHeight: 1.7, color: 'var(--ink)' }}>{review.text}</blockquote>
+              <figcaption style={{ marginTop: 16, fontSize: 14, color: 'var(--ink-soft)' }}>
+                <strong style={{ color: 'var(--ink)' }}>{review.name}</strong> · {review.loc}{review.job && <> · {review.job}</>}
+              </figcaption>
+              {review.photos && (
+                <div style={{ display: 'grid', gridTemplateColumns: `repeat(${review.photos.length}, minmax(0, 1fr))`, gap: 8, marginTop: 20 }}>
+                  {review.photos.map(photo => (
+                    <Image key={photo.src} src={photo.src} alt={photo.alt} width={1200} height={554}
+                      sizes="(max-width: 800px) 30vw, 220px"
+                      style={{ display: 'block', width: '100%', height: 'auto', aspectRatio: '1 / 1', objectFit: 'cover', borderRadius: 10 }} />
+                  ))}
+                </div>
+              )}
+              <p style={{ marginTop: 14, fontSize: 13, color: 'var(--ink-soft)' }}>
+                Photos posted with the review on Google.{' '}
+                <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--green-mid)' }}>See all reviews on Google</a>
+              </p>
+            </figure>
+          </section>
+        )}
 
         {/* Before and after */}
         {data.beforeAfter && (
