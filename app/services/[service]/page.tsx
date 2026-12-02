@@ -106,7 +106,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
 
         {/* Featured customer review, with the photos they posted */}
         {review && (
-          <section style={{ paddingBottom: 52 }}>
+          <section style={{ padding: '0 0 52px' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, color: 'var(--green-deep)', marginBottom: 20 }}>
               What a customer said
             </h2>
@@ -135,7 +135,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
 
         {/* Before and after */}
         {data.beforeAfter && (
-          <section style={{ paddingBottom: 52 }}>
+          <section style={{ padding: '0 0 52px' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, color: 'var(--green-deep)', marginBottom: 8 }}>
               Before and after
             </h2>
@@ -157,7 +157,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
 
         {/* Job video */}
         {data.video && (
-          <section style={{ paddingBottom: 52 }}>
+          <section style={{ padding: '0 0 52px' }}>
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, color: 'var(--green-deep)', marginBottom: 8 }}>
               {data.video.title}
             </h2>
@@ -174,7 +174,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         )}
 
         {/* What's included */}
-        <section style={{ paddingBottom: 52 }}>
+        <section style={{ padding: '0 0 52px' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, color: 'var(--green-deep)', marginBottom: 20 }}>
             What&apos;s included
           </h2>
@@ -189,7 +189,7 @@ export default async function ServicePage({ params }: { params: Promise<{ servic
         </section>
 
         {/* FAQs */}
-        <section id="faq" style={{ paddingBottom: 52 }}>
+        <section id="faq" style={{ padding: '0 0 52px' }}>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: 26, color: 'var(--green-deep)', marginBottom: 20 }}>
             Common questions about {data.name.toLowerCase()}
           </h2>
