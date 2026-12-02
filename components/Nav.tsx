@@ -8,9 +8,9 @@ export default function Nav() {
       <a href="/" className="nav-logo">
         <Image
           src="/quietgreen-logo-full.svg"
-          alt="QuietGreen"
-          width={160}
-          height={37}
+          alt="QuietGreen Electric Lawn Care"
+          width={180}
+          height={54}
           priority
         />
       </a>

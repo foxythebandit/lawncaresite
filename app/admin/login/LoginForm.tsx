@@ -11,7 +11,7 @@ export default function AdminLogin({ next }: { next: string }) {
     <div className="admin-login-wrap">
       <div className="admin-login-card">
         <div className="admin-login-logo">
-          <Image src="/quietgreen-logo-full.svg" alt="QuietGreen" width={160} height={37} priority />
+          <Image src="/quietgreen-logo-full.svg" alt="QuietGreen Electric Lawn Care" width={180} height={54} priority />
         </div>
         <h1 className="admin-login-title">Staff sign in</h1>
         <p className="admin-login-sub">Leads, jobs, and customers in one place.</p>

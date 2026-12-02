@@ -2525,3 +2525,7 @@ footer {
   .service-hero { grid-template-columns: minmax(0, 1fr); gap: 36px; }
   .service-hero-art { max-width: 440px; }
 }
+
+/* Two-line logo: narrower on phones so the call and price buttons still fit */
+.nav-logo img { width: 180px; height: auto; }
+@media (max-width: 420px) { .nav-logo img { width: 140px; } }

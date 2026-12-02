@@ -5,7 +5,7 @@ import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { AREAS } from '@/lib/areas'
 import { GUIDES, guide as findGuide } from '@/app/guides/guides'
-import { BUSINESS_ID, SITE_URL, jsonLd } from '@/lib/site'
+import { BUSINESS_ID, BUSINESS_NAME, SITE_URL, jsonLd } from '@/lib/site'
 
 const h2Style = { fontFamily: 'var(--font-display)', fontSize: 26, color: 'var(--green-deep)', marginBottom: 14 }
 const pStyle = { fontSize: 17, lineHeight: 1.8, color: 'var(--ink-soft)', marginBottom: 14 }
@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title,
       description: data.description,
       url: `${SITE_URL}/guides/${slug}`,
-      siteName: 'QuietGreen',
+      siteName: BUSINESS_NAME,
       locale: 'en_US',
       type: 'article',
       publishedTime: data.published,

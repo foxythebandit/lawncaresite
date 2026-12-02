@@ -8,7 +8,7 @@ export default function Footer() {
     <footer>
       <div className="footer-logo">
         <div className="logo-dot" style={{ background: 'var(--green-bright)' }} />
-        QuietGreen
+        QuietGreen Electric Lawn Care
       </div>
       <div className="footer-links">
         <Link href="/#how">Services</Link>
@@ -31,7 +31,7 @@ export default function Footer() {
           {SERVICE_PAGES.map(page => <Link key={page.slug} href={`/services/${page.slug}`}>{page.name}</Link>)}
         </div>
       </div>
-      <div className="footer-copy">© {new Date().getFullYear()} QuietGreen · <a href="mailto:hello@quietgreen.co" style={{ color: 'inherit', textDecoration: 'none' }}>hello@quietgreen.co</a></div>
+      <div className="footer-copy">© {new Date().getFullYear()} QuietGreen Electric Lawn Care · <a href="mailto:hello@quietgreen.co" style={{ color: 'inherit', textDecoration: 'none' }}>hello@quietgreen.co</a></div>
     </footer>
   )
 }

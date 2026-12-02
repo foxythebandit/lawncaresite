@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { AREAS, AREA_SLUGS } from '@/lib/areas'
-import { BUSINESS_ID, SITE_URL, jsonLd } from '@/lib/site'
+import { BUSINESS_ID, BUSINESS_NAME, SITE_URL, jsonLd } from '@/lib/site'
 
 export async function generateStaticParams() {
   return AREA_SLUGS.map(area => ({ area }))
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ area: str
       title,
       description,
       url: `https://quietgreen.co/areas/${area}`,
-      siteName: 'QuietGreen',
+      siteName: BUSINESS_NAME,
       locale: 'en_US',
       type: 'website',
     },
