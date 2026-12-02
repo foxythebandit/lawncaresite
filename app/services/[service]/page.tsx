@@ -7,7 +7,7 @@ import GeneralInquiry from '@/components/GeneralInquiry'
 import ServiceIllustration from '@/components/ServiceIllustration'
 import { SERVICE_PAGES, servicePage } from '@/lib/service-pages'
 import { GOOGLE_REVIEWS_URL, reviewBy } from '@/lib/reviews'
-import { BUSINESS_ID, SITE_URL, jsonLd } from '@/lib/site'
+import { BUSINESS_ID, BUSINESS_NAME, SITE_URL, jsonLd } from '@/lib/site'
 
 export async function generateStaticParams() {
   return SERVICE_PAGES.map(page => ({ service: page.slug }))
@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Promise<{ service: 
       title,
       description,
       url: `${SITE_URL}/services/${service}`,
-      siteName: 'QuietGreen',
+      siteName: BUSINESS_NAME,
       locale: 'en_US',
       type: 'website',
     },

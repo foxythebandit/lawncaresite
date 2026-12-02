@@ -2,7 +2,7 @@ import { MetadataRoute } from 'next'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'QuietGreen — Electric Lawn Care',
+    name: 'QuietGreen Electric Lawn Care',
     short_name: 'QuietGreen',
     start_url: '/',
     display: 'browser',

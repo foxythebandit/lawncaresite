@@ -21,7 +21,7 @@ export default function AdminNav() {
   return (
     <header className="admin-header">
       <Link href="/admin/leads" className="admin-header-logo">
-        <Image src="/quietgreen-logo-full.svg" alt="QuietGreen" width={160} height={37} priority />
+        <Image src="/quietgreen-logo-full.svg" alt="QuietGreen Electric Lawn Care" width={180} height={54} priority />
       </Link>
       <nav className="admin-nav" aria-label="Staff">
         {tabs.map(t => {

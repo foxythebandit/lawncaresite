@@ -3,7 +3,7 @@ import Link from 'next/link'
 import Nav from '@/components/Nav'
 import Footer from '@/components/Footer'
 import { GUIDES } from '@/app/guides/guides'
-import { SITE_URL } from '@/lib/site'
+import { BUSINESS_NAME, SITE_URL } from '@/lib/site'
 
 const title = 'Austin Lawn Care Guides — QuietGreen'
 const description = 'Practical, season-by-season lawn care advice for Austin homeowners: when to start mowing, when to put down pre-emergent, and how to care for St. Augustine.'
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title,
     description,
     url: `${SITE_URL}/guides`,
-    siteName: 'QuietGreen',
+    siteName: BUSINESS_NAME,
     locale: 'en_US',
     type: 'website',
   },

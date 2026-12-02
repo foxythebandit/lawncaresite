@@ -3,7 +3,7 @@ import { DM_Serif_Display, DM_Sans } from 'next/font/google'
 import PublicAnalytics from '@/components/PublicAnalytics'
 import AttributionCapture from '@/components/AttributionCapture'
 import { AREAS } from '@/lib/areas'
-import { BUSINESS_ID, GOOGLE_MAPS_URL, SITE_URL, jsonLd } from '@/lib/site'
+import { BUSINESS_ID, BUSINESS_NAME, GOOGLE_MAPS_URL, SITE_URL, jsonLd } from '@/lib/site'
 import './globals.css'
 
 const dmSerifDisplay = DM_Serif_Display({
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: 'QuietGreen — Electric Lawn Care in Austin, TX',
     description: 'Battery-powered lawn mowing in Austin, TX. Fixed pricing, instant quotes, no noise.',
     url: SITE_URL,
-    siteName: 'QuietGreen',
+    siteName: BUSINESS_NAME,
     locale: 'en_US',
     type: 'website',
   },
@@ -71,7 +71,8 @@ export default function RootLayout({
             '@context': 'https://schema.org',
             '@type': 'LocalBusiness',
             '@id': BUSINESS_ID,
-            name: 'QuietGreen',
+            name: BUSINESS_NAME,
+            alternateName: 'QuietGreen',
             description: 'Battery-powered lawn care in Austin, TX. No noise, no fumes, fixed pricing.',
             url: SITE_URL,
             logo: `${SITE_URL}/icon-512.png`,

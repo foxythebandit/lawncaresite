@@ -21,7 +21,7 @@ export function ogCard(eyebrow: string, headline: string, subhead: string) {
       >
         <div style={{ display: 'flex', alignItems: 'center', gap: 16, fontSize: 36 }}>
           <div style={{ width: 22, height: 22, borderRadius: 11, background: '#52b788' }} />
-          QuietGreen
+          QuietGreen Electric Lawn Care
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
           <div style={{ fontSize: 24, letterSpacing: 3, textTransform: 'uppercase', color: '#52b788' }}>{eyebrow}</div>
