@@ -22,6 +22,7 @@ import PriceSteps from '../PriceSteps'
 import ReminderButtons from '../ReminderButtons'
 import ServiceImpactPreview from './ServiceImpactPreview'
 import JobLineFields from './JobLineFields'
+import VisitInvoice, { type InvoiceRow } from './VisitInvoice'
 
 type Agreement = Tables<'recurring_agreements'>
 type Booking = Omit<Tables<'bookings'>, 'id'>
@@ -69,11 +70,11 @@ function addonDetails(addons: Record<string, unknown>) {
 }
 
 export default function VisitDetails({ bookingId, occurrence, booking, today, back, agreement, nextScheduleOn, reviewReason, scheduleSummary, simpleShift, serviceLabel, customers, properties, candidates, items, payments,
-  quotedVisit, mapUrl, shapes, emailConfigured, firstReview }: {
+  quotedVisit, mapUrl, shapes, emailConfigured, firstReview, invoices = [] }: {
   booking: Booking; today: string; back: string; agreement: Agreement | null; nextScheduleOn: string | null; reviewReason: string | null; scheduleSummary: string | null; simpleShift: boolean; serviceLabel?: string
   customers: Customer[]; properties: Property[]; candidates: Candidate[]; items: JobLine[]; payments: Payment[]
   firstReview?: { terms: FirstVisitTerms; hasIntro: boolean; ineligibleCustomers: string[]; possiblePhoneMatch: boolean; leadVersion: string | null; customerId: string | null; propertyId: string | null; labels: { id: string; name: string; semantic_key: string | null }[] }
-  quotedVisit: boolean; mapUrl: string | null; shapes: Shape[]; emailConfigured: boolean
+  quotedVisit: boolean; mapUrl: string | null; shapes: Shape[]; emailConfigured: boolean; invoices?: InvoiceRow[]
 } & Target) {
   const router = useRouter()
   const [panel, setPanel] = useState<Panel | null>(null)
@@ -580,6 +581,8 @@ export default function VisitDetails({ bookingId, occurrence, booking, today, ba
               return { success: true }
             }, 'Payment link created.')}>Create payment link</button>}
         </div>
+        {bookingId && <VisitInvoice bookingId={bookingId} invoices={invoices}
+          canInvoice={booking.status === 'completed' && booking.amount_charged == null && paid < total} />}
         {!panel && error && <p className="work-visit-error" role="alert">{error}</p>}
       </section>
       <section className="work-visit-card">

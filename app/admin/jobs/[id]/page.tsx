@@ -22,7 +22,9 @@ export default async function VisitPage({ params, searchParams }: {
 
   const today = austinDay()
   const linked = Boolean(booking.customer_id && booking.property_id)
-  const [items, payments, agreement, candidates, customers, properties, quoteBookings, map, serviceLabel, firstTerms, lead, labels, phoneMatch] = await Promise.all([
+  const [invoices, items, payments, agreement, candidates, customers, properties, quoteBookings, map, serviceLabel, firstTerms, lead, labels, phoneMatch] = await Promise.all([
+    db.from('visit_invoices').select('id,status,amount,email,due_on,number,hosted_url,sent_at,paid_off_stripe,created_at')
+      .eq('booking_id', id).neq('status', 'discarded').order('created_at', { ascending: false }).throwOnError(),
     db.from('job_items').select('kind,description,amount').eq('booking_id', id).order('created_at').order('id').throwOnError(),
     db.from('job_payments').select('id,amount,paid_on,method,provenance').eq('booking_id', id).order('paid_on', { ascending: false }).throwOnError(),
     booking.agreement_id ? db.from('recurring_agreements').select('*').eq('id', booking.agreement_id).maybeSingle().throwOnError() : { data: null },
@@ -68,5 +70,5 @@ export default async function VisitPage({ params, searchParams }: {
       possiblePhoneMatch: !lead.data?.customer_id && phoneMatch.data === true, leadVersion: lead.data?.updated_at ?? null,
       customerId: booking.customer_id ?? lead.data?.customer_id ?? null, propertyId: booking.property_id ?? lead.data?.property_id ?? null,
       labels: labels.data ?? [] } : undefined}
-    {...map} emailConfigured={Boolean(process.env.RESEND_API_KEY)} />
+    {...map} emailConfigured={Boolean(process.env.RESEND_API_KEY)} invoices={invoices.data ?? []} />
 }

@@ -505,6 +505,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"visit_invoices": {
+                  Row: {
+                    "amount": number,"booking_id": string,"closed_at": string | null,"created_at": string,"due_on": string,"email": string,"hosted_url": string | null,"id": string,"lines": NonNullable<Json>,"number": string | null,"operation_id": string,"paid_at": string | null,"paid_off_stripe": number | null,"payment_id": string | null,"payment_operation_id": string,"sent_at": string | null,"status": string,"stripe_customer_id": string | null,"stripe_invoice_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"booking_id": string,"closed_at"?: string | null,"created_at"?: string,"due_on": string,"email": string,"hosted_url"?: string | null,"id"?: string,"lines": NonNullable<Json>,"number"?: string | null,"operation_id": string,"paid_at"?: string | null,"paid_off_stripe"?: number | null,"payment_id"?: string | null,"payment_operation_id"?: string,"sent_at"?: string | null,"status"?: string,"stripe_customer_id"?: string | null,"stripe_invoice_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"booking_id"?: string,"closed_at"?: string | null,"created_at"?: string,"due_on"?: string,"email"?: string,"hosted_url"?: string | null,"id"?: string,"lines"?: NonNullable<Json>,"number"?: string | null,"operation_id"?: string,"paid_at"?: string | null,"paid_off_stripe"?: number | null,"payment_id"?: string | null,"payment_operation_id"?: string,"sent_at"?: string | null,"status"?: string,"stripe_customer_id"?: string | null,"stripe_invoice_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "visit_invoices_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visit_invoices_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: true
+      referencedRelation: "job_payments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -651,6 +677,12 @@ isOneToOne: false
                            },
 "crm_intro_target":
 { Args: { "p_agreement_id": string,"p_changes": Json,"p_virtual": Json }; Returns: Json
+                           },
+"crm_invoice_begin":
+{ Args: { "p_amount": number,"p_booking_id": string,"p_due_on": string,"p_email": string,"p_expected_paid": number,"p_expected_updated_at": string,"p_lines": Json,"p_operation_id": string }; Returns: Json
+                           },
+"crm_invoice_sync":
+{ Args: { "p_amount_paid": number,"p_hosted_url": string,"p_number": string,"p_paid_off_stripe": number,"p_paid_on": string,"p_status": string,"p_stripe_invoice_id": string }; Returns: Json
                            },
 "crm_job_command":
 { Args: { "p_action": string,"p_booking_id": string,"p_expected_updated_at": string,"p_operation_id": string,"p_payload": Json }; Returns: Json
