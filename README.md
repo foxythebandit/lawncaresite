@@ -58,7 +58,7 @@ It needs two things, set up once:
 
 **Merging on GitHub still works.** A merge there doesn't update the real database, so if the branch had a database change, run this right after: `git checkout main`, `git pull`, then `npm run release`. Until you do, the new code is live without its database change, and the site can show errors.
 
-AI agents can't merge or push database changes any other way than `npm run release`. That rule is only for them. Nothing stops you.
+AI agents can't merge database changes (anything under `supabase/`) or push them any other way than `npm run release`. A PR with no database change they may merge on GitHub once its checks pass. That rule is only for them. Nothing stops you.
 
 ---
 
