@@ -89,3 +89,66 @@ test('staff and customers cannot read invoices directly', async () => {
     has_function_privilege('authenticated', 'public.crm_invoice_sync(text,text,numeric,numeric,date,text,text)', 'execute') as c`)
   assert.deepEqual(rows[0], { a: false, b: false, c: false })
 })
+
+// ── Saved cards ─────────────────────────────────────────────────────────────────────────────
+async function customerVisit(total = '49.00') {
+  const { rows: [c] } = await db.query(`insert into customers(name, phone, email) values('Card Test', '5125550122', 'card@example.test') returning id`)
+  const { rows: [b] } = await db.query(`insert into bookings(name, phone, address, email, status, job_total, customer_id)
+    values('Card Test', '5125550122', '2 Card Ln', 'card@example.test', 'completed', $1, $2) returning id, updated_at`, [total, c.id])
+  const { rows: [l] } = await db.query(`insert into card_setup_links(customer_id, token) values($1, $2) returning id`, [c.id, 'x'.repeat(32) + id()])
+  return { customerId: c.id, booking: b, linkId: l.id }
+}
+const save = (linkId, pm) => call('crm_card_save', linkId, 'cus_1', pm, 'visa', '4242', 12, 2030)
+const chargeBegin = (b, cardId, op = id(), amount = 49, paid = 0) => call('crm_card_charge_begin', b.id, b.updated_at, paid, op, cardId, amount)
+const chargeSync = (chargeId, status, received = 0, failure = null) =>
+  call('crm_card_charge_sync', chargeId, 'pi_' + chargeId.slice(0, 8), status, received, '2026-12-03', failure)
+
+test('a saved card is idempotent per payment method, marks the link saved and replaces the old card', async () => {
+  const v = await customerVisit()
+  const first = await save(v.linkId, 'pm_a_' + v.linkId)
+  assert.equal((await save(v.linkId, 'pm_a_' + v.linkId)).id, first.id)
+  const { rows: [link] } = await db.query('select status from card_setup_links where id = $1', [v.linkId])
+  assert.equal(link.status, 'saved')
+  const { rows: [l2] } = await db.query(`insert into card_setup_links(customer_id, token) values($1, $2) returning id`, [v.customerId, 'y'.repeat(32) + id()])
+  const second = await save(l2.id, 'pm_b_' + v.linkId)
+  const { rows } = await db.query('select id from customer_cards where customer_id = $1 and removed_at is null', [v.customerId])
+  assert.deepEqual(rows.map(r => r.id), [second.id])
+})
+
+test('a successful card charge records one processor_verified payment; replays add nothing', async () => {
+  const v = await customerVisit()
+  const card = await save(v.linkId, 'pm_c_' + v.linkId)
+  const op = id()
+  assert.equal((await chargeBegin(v.booking, card.id, op)).status, 'charging')
+  assert.equal((await chargeBegin(v.booking, card.id, op)).id, op)
+  await assert.rejects(chargeBegin(v.booking, card.id), /in progress/)
+  await assert.rejects(begin(v.booking), /card charge for this visit is in progress/)
+  assert.equal((await chargeSync(op, 'succeeded', 49)).status, 'succeeded')
+  await chargeSync(op, 'succeeded', 49)
+  await chargeSync(op, 'failed', 0, 'late decline') // never undoes a success
+  assert.deepEqual(await payments(v.booking.id), [{ amount: '49.00', method: 'Stripe saved card', provenance: 'processor_verified', paid_on: '2026-12-03' }])
+  const { rows: [row] } = await db.query('select status from card_charges where id = $1', [op])
+  assert.equal(row.status, 'succeeded')
+})
+
+test('a declined charge records nothing and frees the visit; charges need the active card and no open invoice', async () => {
+  const v = await customerVisit()
+  const card = await save(v.linkId, 'pm_d_' + v.linkId)
+  const op = id()
+  await chargeBegin(v.booking, card.id, op)
+  const failed = await chargeSync(op, 'failed', 0, 'Your card was declined.')
+  assert.deepEqual([failed.status, failed.failure, failed.payment_id], ['failed', 'Your card was declined.', null])
+  assert.deepEqual(await payments(v.booking.id), [])
+  const inv = await call('crm_invoice_begin', v.booking.id, v.booking.updated_at, 0, id(), 49, 'card@example.test', '[]', '2026-12-10')
+  await assert.rejects(chargeBegin(v.booking, card.id), /open invoice/)
+  await db.query(`update visit_invoices set status = 'void' where id = $1`, [inv.id])
+  await db.query('update customer_cards set removed_at = now() where id = $1', [card.id])
+  await assert.rejects(chargeBegin(v.booking, card.id), /no longer saved/)
+})
+
+test('card tables are service-role only', async () => {
+  const { rows } = await db.query(`select has_table_privilege('authenticated', 'public.customer_cards', 'select') as a,
+    has_table_privilege('anon', 'public.card_setup_links', 'select') as b,
+    has_function_privilege('anon', 'public.crm_card_charge_begin(uuid,timestamptz,numeric,uuid,uuid,numeric)', 'execute') as c`)
+  assert.deepEqual(rows[0], { a: false, b: false, c: false })
+})

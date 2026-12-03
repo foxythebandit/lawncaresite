@@ -1402,3 +1402,6 @@ fieldset.service-editor-subsection { border-width: 1px 0 0; }
 @media (max-width: 600px) {
   .service-customer-row { align-items: start; flex-direction: column; }
 }
+.saved-card-panel p { margin: 6px 0; }
+.saved-card-url code { display: block; overflow-wrap: anywhere; font-size: 12px; padding: 6px 8px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-control); }
+.saved-card-email { white-space: pre-wrap; font: inherit; font-size: 13px; margin: 6px 0; padding: 8px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-control); }

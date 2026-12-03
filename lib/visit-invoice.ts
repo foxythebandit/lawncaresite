@@ -14,7 +14,7 @@ type Db = SupabaseClient<Database>
 export type VisitInvoice = Tables<'visit_invoices'>
 export type InvoiceLine = { description: string; cents: number }
 export type InvoicePreview = {
-  bookingId: string; expectedUpdatedAt: string; expectedPaid: string
+  bookingId: string; customerId: string | null; expectedUpdatedAt: string; expectedPaid: string
   email: string; name: string; address: string; serviceDate: string | null
   lines: InvoiceLine[]; amount: string; dueOn: string
 }
@@ -65,6 +65,9 @@ export async function invoicePreview(db: Db, bookingId: string, today = austinDa
   if (booking.status !== 'completed') return { error: 'Mark the visit done before invoicing it.' }
   if (booking.amount_charged != null) return { error: 'This visit has an older payment record. Record any remaining payment by hand.' }
   if (await openVisitInvoice(db, bookingId)) return { error: 'This visit already has an open invoice.' }
+  const { data: charging } = await db.from('card_charges').select('id').eq('booking_id', bookingId)
+    .in('status', ['charging', 'processing']).limit(1).throwOnError()
+  if (charging?.length) return { error: 'A card charge for this visit is in progress.' }
   const [{ data: items }, { data: payments }, customer] = await Promise.all([
     db.from('job_items').select('kind,description,amount').eq('booking_id', bookingId).order('created_at').order('id').throwOnError(),
     db.from('job_payments').select('amount').eq('booking_id', bookingId).throwOnError(),
@@ -79,7 +82,7 @@ export async function invoicePreview(db: Db, bookingId: string, today = austinDa
   const { lines, dueCents } = invoiceLines(moneyCents(jobPrice(booking).toFixed(2)), items ?? [], paidCents, serviceDate)
   if (dueCents <= 0) return { error: 'Nothing is owed on this visit.' }
   return {
-    bookingId, expectedUpdatedAt: booking.updated_at, expectedPaid: centsAmount(paidCents),
+    bookingId, customerId: booking.customer_id, expectedUpdatedAt: booking.updated_at, expectedPaid: centsAmount(paidCents),
     email, name: booking.name, address: booking.address, serviceDate,
     lines, amount: centsAmount(dueCents), dueOn: addDays(today, INVOICE_DAYS_DUE),
   }
@@ -180,22 +183,4 @@ export async function discardVisitInvoice(db: Db, stripe: StripeInvoices, row: V
   await db.from('visit_invoices').update({ status: 'discarded', closed_at: new Date().toISOString() })
     .eq('id', row.id).eq('status', 'sending').throwOnError()
   return {}
-}
-
-/** Verified Stripe webhook: re-reads the invoice from Stripe and applies it. */
-export async function handleStripeWebhook(raw: string, signature: string, secret: string,
-  stripe: Pick<Stripe, 'webhooks' | 'invoices'>, db: Db): Promise<{ status: number; body: Record<string, unknown> }> {
-  let event: Stripe.Event
-  try {
-    event = stripe.webhooks.constructEvent(raw, signature, secret)
-  } catch {
-    return { status: 400, body: { error: 'Invalid signature' } }
-  }
-  if (!event.type.startsWith('invoice.')) return { status: 200, body: { ignored: event.type } }
-  const sent = event.data.object as Stripe.Invoice
-  const { data: known } = await db.from('visit_invoices').select('id').eq('stripe_invoice_id', sent.id!).maybeSingle()
-  if (!known) return { status: 200, body: { ignored: 'not a CRM invoice' } }
-  const invoice = await stripe.invoices.retrieve(sent.id!)
-  const row = await syncStripeInvoice(db, invoice)
-  return { status: 200, body: { invoice: row?.id ?? null, status: row?.status ?? null } }
 }

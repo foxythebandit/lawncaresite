@@ -1,11 +1,11 @@
 import Stripe from 'stripe'
 import { adminDb } from '@/lib/supabase/admin'
-import { handleStripeWebhook } from '@/lib/visit-invoice'
+import { handleStripeWebhook } from '@/lib/stripe-webhook'
 
 export const runtime = 'nodejs'
 
-// Stripe dashboard → Webhooks → endpoint https://quietgreen.co/api/stripe/webhook (invoice.* events).
-// Only signed events are read; each one re-reads the invoice from Stripe before the CRM changes.
+// Stripe dashboard → Webhooks → endpoint https://quietgreen.co/api/stripe/webhook (invoice.*, checkout.session.completed,
+// payment_intent.* events). Only signed events are read; each re-reads its object from Stripe first.
 export async function POST(request: Request) {
   const secret = process.env.STRIPE_WEBHOOK_SECRET
   const key = process.env.STRIPE_SECRET_KEY
