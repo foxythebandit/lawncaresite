@@ -111,6 +111,58 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"card_charges": {
+                  Row: {
+                    "amount": number,"booking_id": string,"card_id": string,"created_at": string,"failure": string | null,"id": string,"payment_id": string | null,"payment_intent_id": string | null,"status": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"booking_id": string,"card_id": string,"created_at"?: string,"failure"?: string | null,"id": string,"payment_id"?: string | null,"payment_intent_id"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"booking_id"?: string,"card_id"?: string,"created_at"?: string,"failure"?: string | null,"id"?: string,"payment_id"?: string | null,"payment_intent_id"?: string | null,"status"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "card_charges_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "card_charges_card_id_fkey"
+      columns: ["card_id"]
+isOneToOne: false
+      referencedRelation: "customer_cards"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "card_charges_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: true
+      referencedRelation: "job_payments"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"card_setup_links": {
+                  Row: {
+                    "created_at": string,"customer_id": string,"emailed_at": string | null,"emailed_to": string | null,"id": string,"saved_at": string | null,"status": string,"stripe_customer_id": string | null,"token": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"customer_id": string,"emailed_at"?: string | null,"emailed_to"?: string | null,"id"?: string,"saved_at"?: string | null,"status"?: string,"stripe_customer_id"?: string | null,"token": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"customer_id"?: string,"emailed_at"?: string | null,"emailed_to"?: string | null,"id"?: string,"saved_at"?: string | null,"status"?: string,"stripe_customer_id"?: string | null,"token"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "card_setup_links_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"crm_intro_grants": {
                   Row: {
                     "allocated_booking_id": string,"consumed_on": string | null,"customer_id": string,"first_items": NonNullable<Json>,"replaced_by_booking_id": string | null,"source_booking_id": string,"standard_items": NonNullable<Json>,"standard_price_override": boolean
@@ -162,6 +214,32 @@ isOneToOne: true
                   }
                   Relationships: [
                     
+                  ]
+                },"customer_cards": {
+                  Row: {
+                    "brand": string | null,"customer_id": string,"exp_month": number | null,"exp_year": number | null,"id": string,"last4": string | null,"payment_method_id": string,"removed_at": string | null,"saved_at": string,"setup_link_id": string | null,"stripe_customer_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "brand"?: string | null,"customer_id": string,"exp_month"?: number | null,"exp_year"?: number | null,"id"?: string,"last4"?: string | null,"payment_method_id": string,"removed_at"?: string | null,"saved_at"?: string,"setup_link_id"?: string | null,"stripe_customer_id": string
+                  }
+                  Update: {
+                    "brand"?: string | null,"customer_id"?: string,"exp_month"?: number | null,"exp_year"?: number | null,"id"?: string,"last4"?: string | null,"payment_method_id"?: string,"removed_at"?: string | null,"saved_at"?: string,"setup_link_id"?: string | null,"stripe_customer_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "customer_cards_customer_id_fkey"
+      columns: ["customer_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "customer_cards_setup_link_id_fkey"
+      columns: ["setup_link_id"]
+isOneToOne: false
+      referencedRelation: "card_setup_links"
+      referencedColumns: ["id"]
+    }
                   ]
                 },"customers": {
                   Row: {
@@ -505,6 +583,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"visit_invoices": {
+                  Row: {
+                    "amount": number,"booking_id": string,"closed_at": string | null,"created_at": string,"due_on": string,"email": string,"hosted_url": string | null,"id": string,"lines": NonNullable<Json>,"number": string | null,"operation_id": string,"paid_at": string | null,"paid_off_stripe": number | null,"payment_id": string | null,"payment_operation_id": string,"sent_at": string | null,"status": string,"stripe_customer_id": string | null,"stripe_invoice_id": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"booking_id": string,"closed_at"?: string | null,"created_at"?: string,"due_on": string,"email": string,"hosted_url"?: string | null,"id"?: string,"lines": NonNullable<Json>,"number"?: string | null,"operation_id": string,"paid_at"?: string | null,"paid_off_stripe"?: number | null,"payment_id"?: string | null,"payment_operation_id"?: string,"sent_at"?: string | null,"status"?: string,"stripe_customer_id"?: string | null,"stripe_invoice_id"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "amount"?: number,"booking_id"?: string,"closed_at"?: string | null,"created_at"?: string,"due_on"?: string,"email"?: string,"hosted_url"?: string | null,"id"?: string,"lines"?: NonNullable<Json>,"number"?: string | null,"operation_id"?: string,"paid_at"?: string | null,"paid_off_stripe"?: number | null,"payment_id"?: string | null,"payment_operation_id"?: string,"sent_at"?: string | null,"status"?: string,"stripe_customer_id"?: string | null,"stripe_invoice_id"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "visit_invoices_booking_id_fkey"
+      columns: ["booking_id"]
+isOneToOne: false
+      referencedRelation: "bookings"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "visit_invoices_payment_id_fkey"
+      columns: ["payment_id"]
+isOneToOne: true
+      referencedRelation: "job_payments"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -572,6 +676,15 @@ isOneToOne: false
                            },
 "crm_calendar_search_date":
 { Args: { "": Database["public"]['Tables']["bookings"]['Row'] }; Returns: { error: true } & "the function public.crm_calendar_search_date with parameter or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache"
+                           },
+"crm_card_charge_begin":
+{ Args: { "p_amount": number,"p_booking_id": string,"p_card_id": string,"p_expected_paid": number,"p_expected_updated_at": string,"p_operation_id": string }; Returns: Json
+                           },
+"crm_card_charge_sync":
+{ Args: { "p_amount_received": number,"p_charge_id": string,"p_failure": string,"p_paid_on": string,"p_payment_intent_id": string,"p_status": string }; Returns: Json
+                           },
+"crm_card_save":
+{ Args: { "p_brand": string,"p_exp_month": number,"p_exp_year": number,"p_last4": string,"p_link_id": string,"p_payment_method_id": string,"p_stripe_customer_id": string }; Returns: Json
                            },
 "crm_claim_lead":
 { Args: { "p_call_sid": string,"p_lead_id": string,"p_staff_name": string,"p_staff_phone": string }; Returns: Json
@@ -651,6 +764,12 @@ isOneToOne: false
                            },
 "crm_intro_target":
 { Args: { "p_agreement_id": string,"p_changes": Json,"p_virtual": Json }; Returns: Json
+                           },
+"crm_invoice_begin":
+{ Args: { "p_amount": number,"p_booking_id": string,"p_due_on": string,"p_email": string,"p_expected_paid": number,"p_expected_updated_at": string,"p_lines": Json,"p_operation_id": string }; Returns: Json
+                           },
+"crm_invoice_sync":
+{ Args: { "p_amount_paid": number,"p_hosted_url": string,"p_number": string,"p_paid_off_stripe": number,"p_paid_on": string,"p_status": string,"p_stripe_invoice_id": string }; Returns: Json
                            },
 "crm_job_command":
 { Args: { "p_action": string,"p_booking_id": string,"p_expected_updated_at": string,"p_operation_id": string,"p_payload": Json }; Returns: Json

@@ -137,3 +137,7 @@ export function mowingForecast(jobs: ForecastJob[], agreements: ForecastAgreemen
   }
   return rows.sort((a, b) => b.annual - a.annual)
 }
+
+/** "Visa •4242" for a saved card. */
+export const cardLabel = (card: { brand: string | null; last4: string | null }) =>
+  `${card.brand ? card.brand[0].toUpperCase() + card.brand.slice(1) : 'Card'} •${card.last4 ?? '????'}`

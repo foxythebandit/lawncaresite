@@ -1300,6 +1300,10 @@
 .work-visit-fields :is(input, select), .work-visit-editor textarea { min-width: 0; width: 100%; }
 .work-visit-records { list-style: none; padding: 0; margin: 8px 0; }
 .work-visit-records li { display: flex; justify-content: space-between; gap: 8px; padding: 6px 0; border-top: 1px solid var(--c-border); font-size: 13px; }
+.visit-invoice { margin-top: 10px; }
+.visit-invoice-preview { margin-top: 10px; padding: 12px; border: 1px solid var(--c-border-strong); border-radius: var(--r-control); background: var(--c-subtle); }
+.visit-invoice-preview h3 { margin: 0 0 6px; font-size: 14px; }
+.visit-invoice .work-visit-records a { color: var(--c-brand); text-decoration: underline; }
 .work-visit-history { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; color: var(--c-brand); font-size: 13px; }
 .work-visit-error, .work-visit-feedback { padding: 9px 12px; border-radius: var(--r-control); margin-top: 10px; }
 .work-visit-error { color: var(--c-red); background: var(--c-red-bg); }
@@ -1398,3 +1402,6 @@ fieldset.service-editor-subsection { border-width: 1px 0 0; }
 @media (max-width: 600px) {
   .service-customer-row { align-items: start; flex-direction: column; }
 }
+.saved-card-panel p { margin: 6px 0; }
+.saved-card-url code { display: block; overflow-wrap: anywhere; font-size: 12px; padding: 6px 8px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-control); }
+.saved-card-email { white-space: pre-wrap; font: inherit; font-size: 13px; margin: 6px 0; padding: 8px; background: var(--c-surface); border: 1px solid var(--c-border); border-radius: var(--r-control); }
