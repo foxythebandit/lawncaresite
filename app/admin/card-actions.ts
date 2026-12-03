@@ -16,7 +16,9 @@ const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 type Result = { success: true; data?: Record<string, unknown> } | { success: false; error: string }
 export type CardLinkPreview = { linkId: string; url: string; to: string | null; subject: string; text: string; html: string }
 
+/** Customers always get the quietgreen.co link in production, even if staff opened the CRM on another address. */
 async function origin() {
+  if (process.env.VERCEL_ENV === 'production') return 'https://quietgreen.co'
   const h = await headers()
   const host = h.get('x-forwarded-host') ?? h.get('host') ?? 'quietgreen.co'
   const proto = h.get('x-forwarded-proto') ?? (/^(localhost|127\.0\.0\.1)(:|$)/.test(host) ? 'http' : 'https')
