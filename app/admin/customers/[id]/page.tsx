@@ -11,6 +11,7 @@ import Icon from '../../icons'
 import { nextScheduleDates } from '../../jobs/visit-context'
 import CustomerActions from './CustomerActions'
 import UpcomingVisits, { type UpcomingVisit } from './UpcomingVisits'
+import SavedCardPanel from './SavedCardPanel'
 
 export const dynamic = 'force-dynamic'
 
@@ -49,6 +50,10 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
   const pastJobs = jobs.filter(job => !isOpen(job))
     .sort((a, b) => (visitDate(b) ?? b.created_at).localeCompare(visitDate(a) ?? a.created_at))
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date())
+  const [{ data: savedCard }, { data: cardLink }] = await Promise.all([
+    adminDb().from('customer_cards').select('id,brand,last4,exp_month,exp_year,saved_at').eq('customer_id', id).is('removed_at', null).maybeSingle().throwOnError(),
+    adminDb().from('card_setup_links').select('id,emailed_to,emailed_at').eq('customer_id', id).eq('status', 'open').maybeSingle().throwOnError(),
+  ])
   const [revisions, nextDates] = await Promise.all([
     agreements.length ? adminDb().from('agreement_schedule_revisions')
       .select('agreement_id,definition').in('agreement_id', agreements.map(row => row.id)).is('ends_before', null).throwOnError() : { data: [] },
@@ -125,6 +130,7 @@ export default async function CustomerPage({ params }: { params: Promise<{ id: s
         </div>
       }) : <p className="crm-muted">No repeating services yet.</p>}
     </section>
+    <SavedCardPanel customerId={id} phone={customer.phone} card={savedCard} link={cardLink} />
     <UpcomingVisits visits={upcomingVisits} nextScheduledOn={[...nextDates.values()].sort()[0]} />
     <div className="crm-customer-sections">
       <section className="crm-panel crm-customer-wide"><h2>Past visits ({pastJobs.length})</h2>

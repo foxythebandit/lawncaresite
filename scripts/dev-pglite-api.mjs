@@ -47,7 +47,12 @@ function where(params, values) {
   }
   return parts.length ? ` where ${parts.join(' and ')}` : ''
 }
-const columns = select => !select || select === '*' ? '*' : select.split(',').map(c => ident(c.trim())).join(',')
+// Embedded resources (`rel(cols)`) aren't supported; they're left out so pages still load.
+const topLevel = select => select.split(/,(?![^(]*\))/).map(c => c.trim()).filter(c => c && !c.includes('('))
+const columns = select => {
+  const cols = select ? topLevel(select) : []
+  return !cols.length || cols.includes('*') ? '*' : cols.map(c => ident(c)).join(',')
+}
 function orderBy(order) {
   if (!order) return ''
   return ' order by ' + order.split(',').map(part => {
