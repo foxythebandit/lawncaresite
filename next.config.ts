@@ -19,6 +19,16 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },
+  // One address for Google: www pages were getting indexed alongside the
+  // canonical quietgreen.co ones, splitting their ranking.
+  async redirects() {
+    return [{
+      source: '/:path*',
+      has: [{ type: 'host', value: 'www.quietgreen.co' }],
+      destination: 'https://quietgreen.co/:path*',
+      permanent: true,
+    }]
+  },
 }
 
 export default nextConfig;
